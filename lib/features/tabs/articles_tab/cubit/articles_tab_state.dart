@@ -1,33 +1,61 @@
 part of 'articles_tab_cubit.dart';
 
-/// {@template articles_tab}
-/// ArticlesTabState description
-/// {@endtemplate}
+enum ArticlesTabRightSideStatus {
+  none,
+  openningAddCategory,
+  openningAddArticle,
+  openingEditArticle,
+}
+
 class ArticlesTabState extends Equatable {
-  /// {@macro articles_tab}
   const ArticlesTabState({
-    this.customProperty = 'Default Value',
+    this.selectedArticle,
+    this.articles = const [],
+    this.categories = const [],
+    this.rightSideStatus = ArticlesTabRightSideStatus.none,
   });
 
-  /// A description for customProperty
-  final String customProperty;
+  final Article? selectedArticle;
+  final List<Article> articles;
+  final List<Category> categories;
+  final ArticlesTabRightSideStatus rightSideStatus;
 
   @override
-  List<Object> get props => [customProperty];
+  List<Object?> get props =>
+      [selectedArticle, articles, categories, rightSideStatus];
 
-  /// Creates a copy of the current ArticlesTabState with property changes
+  ArticlesTabState removeArticleSelection() {
+    return ArticlesTabState(
+      articles: articles,
+      categories: categories,
+    );
+  }
+
   ArticlesTabState copyWith({
-    String? customProperty,
+    Article? selectedArticle,
+    List<Article>? articles,
+    List<Category>? categories,
+    ArticlesTabRightSideStatus? rightSideStatus,
   }) {
     return ArticlesTabState(
-      customProperty: customProperty ?? this.customProperty,
+      articles: articles ?? this.articles,
+      categories: categories ?? this.categories,
+      selectedArticle: selectedArticle ?? this.selectedArticle,
+      rightSideStatus: rightSideStatus ?? this.rightSideStatus,
     );
   }
 }
-/// {@template articles_tab_initial}
-/// The initial state of ArticlesTabState
-/// {@endtemplate}
+
 class ArticlesTabInitial extends ArticlesTabState {
-  /// {@macro articles_tab_initial}
   const ArticlesTabInitial() : super();
+}
+
+class ArticlesTabLoading extends ArticlesTabState {
+  const ArticlesTabLoading() : super();
+}
+
+class ArticlesTabError extends ArticlesTabState {
+  const ArticlesTabError({required this.errorMessage}) : super();
+
+  final String errorMessage;
 }

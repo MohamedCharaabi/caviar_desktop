@@ -1,18 +1,13 @@
-import 'dart:developer';
-
 import 'package:cavair_descktop/core/enums/order_type.dart';
 import 'package:cavair_descktop/core/extensions/context.dart';
-import 'package:cavair_descktop/features/home/bloc/bloc.dart';
+import 'package:cavair_descktop/core/extensions/string.dart';
+import 'package:cavair_descktop/core/fake/order.dart';
 import 'package:cavair_descktop/features/home/domain/entities/order/order.dart';
 import 'package:cavair_descktop/features/home/domain/entities/side_bar_tab.dart';
 import 'package:cavair_descktop/features/home/widgets/manual_order_side.dart';
 import 'package:cavair_descktop/features/home/widgets/real_time_orders_side_bar.dart';
 import 'package:cavair_descktop/features/home/widgets/selected_order_side.dart';
-import 'package:cavair_descktop/features/tabs/articles_tab/articles_tab.dart';
-import 'package:cavair_descktop/features/tabs/home_tab/home_tab.dart';
 import 'package:cavair_descktop/features/tabs/manual_order_tab/manual_order_tab.dart';
-import 'package:cavair_descktop/features/tabs/menu_tab/menu_tab.dart';
-import 'package:cavair_descktop/features/tabs/orders_tab/orders_tab.dart';
 import 'package:cavair_descktop/widgets/clickable_animation.dart';
 import 'package:cavair_descktop/widgets/default_shadow.dart';
 import 'package:flutter/material.dart';
@@ -21,38 +16,41 @@ import 'package:flutter_gutter/flutter_gutter.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 class HomeBody extends HookWidget {
-  const HomeBody({super.key});
+  const HomeBody({
+    required this.selectedIndex,
+    required this.onDestinationSelected,
+    required this.body,
+    super.key,
+  });
 
-  static List<SideBarTab> tabs = [
-    const SideBarTab(title: 'Home', icon: Icons.home_filled, route: '/home'),
-    const SideBarTab(
-      title: 'Orders',
-      icon: Icons.shopping_bag,
-      route: '/orders',
-    ),
-    const SideBarTab(title: 'Menu', icon: Icons.menu, route: '/menu'),
-    const SideBarTab(
-      title: 'articles',
-      icon: Icons.food_bank,
-      route: '/articles',
-    ),
-  ];
+  final int selectedIndex;
+  final ValueChanged<int> onDestinationSelected;
+  final Widget body;
 
-  static List<Widget> pages = [
-    const HomeTabPage(),
-    const OrdersTabPage(),
-    const MenuTabPage(),
-    const ArticlesTabPage(),
-  ];
+  // static List<SideBarTab> tabs = [
+  //   const SideBarTab(title: 'Home', icon: Icons.home_filled, route: '/home'),
+  //   const SideBarTab(
+  //     title: 'Orders',
+  //     icon: Icons.shopping_bag,
+  //     route: '/orders',
+  //   ),
+  //   const SideBarTab(title: 'Menu', icon: Icons.menu, route: '/menu'),
+  //   const SideBarTab(
+  //     title: 'articles',
+  //     icon: Icons.food_bank,
+  //     route: '/articles',
+  //   ),
+  // ];
+
+  // static List<Widget> pages = [
+  //   const HomeTabPage(),
+  //   const OrdersTabPage(),
+  //   const MenuTabPage(),
+  //   const ArticlesTabPage(),
+  // ];
 
   @override
   Widget build(BuildContext context) {
-    final isMounted = useIsMounted();
-
-    void onTabClick(SideBarTab tab) {
-      context.read<HomeBloc>().add(SelectedTabChanged(tab));
-    }
-
     final selectedOrder = useState<Order?>(null);
     final animationController = useAnimationController(
       duration: const Duration(milliseconds: 700),
@@ -61,7 +59,7 @@ class HomeBody extends HookWidget {
     void onOrderSelected(Order order) {
       selectedOrder.value = order;
       Future.delayed(const Duration(milliseconds: 300), () {
-        if (isMounted()) {
+        if (context.mounted) {
           animationController.forward();
         }
       });
@@ -70,7 +68,7 @@ class HomeBody extends HookWidget {
     void onSelectedOrderBackButtonClicked() {
       animationController.reverse();
       Future.delayed(const Duration(milliseconds: 700), () {
-        if (isMounted()) {
+        if (context.mounted) {
           selectedOrder.value = null;
         }
       });
@@ -81,7 +79,7 @@ class HomeBody extends HookWidget {
             Order(
               id: 0000,
               orderArticles: {
-                RealTimeOrdersSideBar.fakeOrderArticle,
+                fakeOrderArticle,
               },
               discount: 0,
               total: 0,
@@ -95,30 +93,60 @@ class HomeBody extends HookWidget {
       context.read<ManualOrderTabCubit>().onManualOrderCancelation();
     }
 
-    return BlocBuilder<HomeBloc, HomeState>(
-      builder: (context, state) {
-        final selectedTabIndex = tabs.indexWhere(
-          (element) => element.route == state.currentSelectedTab.route,
-        );
-        return BlocBuilder<ManualOrderTabCubit, ManualOrderTabState>(
-          builder: (context, manualOrderState) {
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                SideBarMenu(
-                  tabs: tabs,
-                  selectedTab: state.currentSelectedTab,
-                  onTabClick: onTabClick,
-                  onLogoutClick: () {},
-                ),
+    final showRealTimeOrders = selectedIndex != 3;
+    return BlocBuilder<ManualOrderTabCubit, ManualOrderTabState>(
+      builder: (context, manualOrderState) {
+        return Padding(
+          padding: const EdgeInsets.all(15),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              NavigationRail(
+                selectedIndex: selectedIndex,
+                onDestinationSelected: onDestinationSelected,
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  NavigationRailDestination(
+                    label: Text('Home'.hardcoded),
+                    icon: const Icon(Icons.home_filled),
+                  ),
+                  NavigationRailDestination(
+                    label: Text('Orders'.hardcoded),
+                    icon: const Icon(Icons.shopping_bag),
+                  ),
+                  NavigationRailDestination(
+                    label: Text('Menus'.hardcoded),
+                    icon: const Icon(Icons.menu),
+                  ),
+                  NavigationRailDestination(
+                    label: Text('Articles'.hardcoded),
+                    icon: const Icon(Icons.food_bank),
+                  ),
+                ],
+              ),
+              const VerticalDivider(thickness: 1, width: 1),
+
+              // if (Responsive.isDesktop(context))
+              //   const Sidebar()
+              // else
+              //   const TabSidebar(),
+
+              // SideBarMenu(
+              //   tabs: tabs,
+              //   selectedTab: state.currentSelectedTab,
+              //   onTabClick: onTabClick,
+              //   onLogoutClick: () {},
+              // ),
+              const Gutter(),
+              // Flexible(
+              //   flex: 5,
+              //   child: manualOrderState.selectedOrder != null
+              //       ? const ManualOrderTabPage()
+              //       : pages[selectedTabIndex],
+              // ),
+              Flexible(flex: 3, child: body),
+              if (showRealTimeOrders)
                 Flexible(
-                  flex: 5,
-                  child: manualOrderState.selectedOrder != null
-                      ? const ManualOrderTabPage()
-                      : pages[selectedTabIndex],
-                ),
-                Flexible(
-                  flex: 3,
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final width = constraints.maxWidth;
@@ -154,9 +182,8 @@ class HomeBody extends HookWidget {
                     },
                   ),
                 ),
-              ],
-            );
-          },
+            ],
+          ),
         );
       },
     );

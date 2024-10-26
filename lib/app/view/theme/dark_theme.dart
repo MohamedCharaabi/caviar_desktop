@@ -1,119 +1,65 @@
+import 'package:cavair_descktop/core/constants/app_colors.dart';
+import 'package:cavair_descktop/core/constants/app_strings.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 final darkTheme = ThemeData.dark(useMaterial3: true).copyWith(
-
-  scaffoldBackgroundColor: const Color(0xff252836),
-
-  cardColor: const Color(0xff1F1D2B),
-
-  primaryColor: Colors.white,
-
+  scaffoldBackgroundColor: AppColors.scaffoldDark,
+  cardColor: AppColors.cardColorDark,
+  primaryColor: AppColors.primaryColorDark,
   cardTheme: const CardTheme(
-
     elevation: 0,
-
     shape: RoundedRectangleBorder(
-
       borderRadius: BorderRadius.all(
-
         Radius.circular(12),
-
       ),
-
     ),
-
   ),
-
   colorScheme: const ColorScheme.dark(
-
-    primary: Color(0xffD62D2E),
-
-    secondary: Color(0xffFCBD12),
-
-    error: Color(0xffD62D2E),
-
-    surface: Color(0xff1F1D2B),
-
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,
+    error: AppColors.error,
+    surface: AppColors.surface,
   ),
-
   buttonTheme: const ButtonThemeData(
-
-    buttonColor: Color(0xffFCBD12),
-
+    buttonColor: AppColors.buttonColorDark,
     textTheme: ButtonTextTheme.primary,
-
   ),
-
-  textTheme: const TextTheme(
-
+  textTheme: TextTheme(
     titleSmall: TextStyle(
-
-      fontFamily: 'Barlow',
-
-      color: Colors.white,
-
-      fontSize: 20,
-
+      fontFamily: AppStrings.fontBarlow,
+      color: AppColors.textDark,
+      fontSize: 20.sp,
       fontWeight: FontWeight.w500,
-
     ),
-
     titleMedium: TextStyle(
-
-      color: Colors.white,
-
-      fontSize: 24,
-
+      color: AppColors.textDark,
+      fontSize: 24.sp,
       fontWeight: FontWeight.w500,
-
     ),
-
     titleLarge: TextStyle(
-      fontFamily: 'Barlow',
-
-      color: Colors.white,
-
-      fontSize: 28,
-
+      fontFamily: AppStrings.fontBarlow,
+      color: AppColors.textDark,
+      fontSize: 28.sp,
       fontWeight: FontWeight.w700,
-
     ),
-
     bodySmall: TextStyle(
-      fontFamily: 'Barlow',
-
-      color: Colors.white,
-
-      fontSize: 14,
-
+      fontFamily: AppStrings.fontBarlow,
+      color: AppColors.textDark,
+      fontSize: 14.sp,
       fontWeight: FontWeight.w500,
-
     ),
-
     bodyMedium: TextStyle(
-      fontFamily: 'Barlow',
-
-      color: Colors.white,
-
-      fontSize: 16,
-
+      fontFamily: AppStrings.fontBarlow,
+      color: AppColors.textDark,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w500,
-
     ),
-
     bodyLarge: TextStyle(
-      fontFamily: 'Barlow',
-
-      color: Colors.white,
-
-      fontSize: 18,
-
+      fontFamily: AppStrings.fontBarlow,
+      color: AppColors.textDark,
+      fontSize: 18.sp,
       fontWeight: FontWeight.w500,
-
     ),
-
   ),
-
 );
-

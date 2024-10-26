@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:cavair_descktop/features/home/domain/entities/article.dart';
+import 'package:cavair_descktop/domain/entities/article/article.dart';
 import 'package:cavair_descktop/features/home/domain/entities/order/order.dart';
 import 'package:equatable/equatable.dart';
 part 'manual_order_tab_state.dart';

@@ -2,8 +2,9 @@ import 'dart:developer';
 
 import 'package:cavair_descktop/core/extensions/context.dart';
 import 'package:cavair_descktop/core/extensions/widget.dart';
-import 'package:cavair_descktop/features/home/domain/entities/article.dart';
-import 'package:cavair_descktop/features/home/domain/entities/category.dart';
+import 'package:cavair_descktop/core/fake/article.dart';
+import 'package:cavair_descktop/core/fake/category.dart';
+import 'package:cavair_descktop/domain/entities/article/article.dart';
 import 'package:cavair_descktop/features/tabs/home_tab/widgets/category_item_view.dart';
 import 'package:cavair_descktop/features/tabs/manual_order_tab/cubit/cubit.dart';
 import 'package:cavair_descktop/features/tabs/manual_order_tab/widgets/article_item_order_view.dart';
@@ -46,11 +47,7 @@ class ManualOrderTabBody extends HookWidget {
                   scrollDirection: Axis.horizontal,
                   itemCount: 10,
                   itemBuilder: (context, index) {
-                    final category = Category(
-                      label: 'All',
-                      imageUrl:
-                          'https://cdn-icons-png.flaticon.com/128/712/712030.png',
-                    );
+                    final category = fakeCategory;
                     return Padding(
                       padding: const EdgeInsets.only(right: 15),
                       child: CategoryItemView(
@@ -86,12 +83,7 @@ class ManualOrderTabBody extends HookWidget {
                     mainAxisSpacing: 15,
                   ),
                   itemBuilder: (context, index) {
-                    const article = Article(
-                      label: 'Spicy seasoned seafood noodles',
-                      imageUrl:
-                          'https://images.chinahighlights.com/allpicture/2019/11/62745d5a726045e4a99a3885_cut_750x400_39.webp',
-                      price: 12.99,
-                    );
+                    final article = fakeArticle;
                     final articleIsSelected =
                         state.selectedOrder?.orderArticles.any(
                               (element) => element.article == article,

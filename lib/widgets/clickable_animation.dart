@@ -8,12 +8,14 @@ class ClickableAnimation extends HookWidget {
     super.key,
     this.onTap,
     this.borderRadius,
+    this.useInkWell = true,
   });
 
   final VoidCallback? onTap;
   final bool enabled;
   final Widget child;
   final BorderRadius? borderRadius;
+  final bool useInkWell;
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +25,27 @@ class ClickableAnimation extends HookWidget {
     final animation =
         Tween<double>(begin: 1, end: .95).animate(animationController);
 
-    return InkWell(
-      borderRadius: borderRadius,
-      onTap: () {
-        if (!enabled) return;
-        if (enabled) {
-          animationController
-              .forward()
-              .whenComplete(animationController.reverse);
-        }
+    void onClick() {
+      if (!enabled) return;
+      if (enabled) {
+        animationController.forward().whenComplete(animationController.reverse);
 
         onTap?.call();
-      },
+      }
+    }
+
+    if (useInkWell) {
+      return InkWell(
+        borderRadius: borderRadius,
+        onTap: onClick,
+        child: ScaleTransition(
+          scale: animation,
+          child: child,
+        ),
+      );
+    }
+    return GestureDetector(
+      onTap: onClick,
       child: ScaleTransition(
         scale: animation,
         child: child,

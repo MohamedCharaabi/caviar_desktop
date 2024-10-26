@@ -1,47 +1,56 @@
+import 'package:cavair_descktop/core/constants/app_colors.dart';
+import 'package:cavair_descktop/core/constants/app_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 final lightTheme = ThemeData.light(useMaterial3: true).copyWith(
-  scaffoldBackgroundColor: Colors.white,
-  cardColor: Colors.white,
-  primaryColor: Colors.black,
+  scaffoldBackgroundColor: AppColors.scaffoldLight,
+  cardColor: AppColors.cardColorLight,
+  primaryColor: AppColors.primaryColorLight,
   colorScheme: const ColorScheme.light(
-    primary: Color(0xffD62D2E),
-    secondary: Color(0xffFCBD12),
-    error: Color(0xffD62D2E),
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,
+    error: AppColors.error,
   ),
   buttonTheme: const ButtonThemeData(
-    buttonColor: Color(0xffFCBD12),
+    buttonColor: AppColors.buttonColorLight,
     textTheme: ButtonTextTheme.primary,
   ),
-  textTheme: const TextTheme(
+  textTheme: TextTheme(
     titleSmall: TextStyle(
-      color: Colors.black,
-      fontSize: 20,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 20.sp,
       fontWeight: FontWeight.w600,
     ),
     titleMedium: TextStyle(
-      color: Colors.black,
-      fontSize: 24,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 24.sp,
       fontWeight: FontWeight.w600,
     ),
     titleLarge: TextStyle(
-      color: Colors.black,
-      fontSize: 28,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 28.sp,
       fontWeight: FontWeight.w700,
     ),
     bodySmall: TextStyle(
-      color: Colors.black,
-      fontSize: 14,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 14.sp,
       fontWeight: FontWeight.w500,
     ),
     bodyMedium: TextStyle(
-      color: Colors.black,
-      fontSize: 16,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w500,
     ),
     bodyLarge: TextStyle(
-      color: Colors.black,
-      fontSize: 18,
+      color: AppColors.textLight,
+      fontFamily: AppStrings.fontBarlow,
+      fontSize: 18.sp,
       fontWeight: FontWeight.w500,
     ),
   ),

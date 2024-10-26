@@ -1,32 +1,35 @@
-import 'package:cavair_descktop/features/home/bloc/bloc.dart';
 import 'package:cavair_descktop/features/home/widgets/home_body.dart';
 import 'package:cavair_descktop/features/tabs/manual_order_tab/cubit/manual_order_tab_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({required this.navigationShell, super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: HomeView(),
+  final StatefulNavigationShell navigationShell;
+  void goBranch(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
     );
   }
-}
-
-class HomeView extends StatelessWidget {
-  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) => ManualOrderTabCubit(),
+    return Scaffold(
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) => ManualOrderTabCubit(),
+          ),
+        ],
+        child: HomeBody(
+          onDestinationSelected: goBranch,
+          selectedIndex: navigationShell.currentIndex,
+          body: navigationShell,
         ),
-        BlocProvider(create: (context) => HomeBloc()),
-      ],
-      child: const HomeBody(),
+      ),
     );
   }
 }
